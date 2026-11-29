@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#081521">
+  <meta name="description" content="How I directed Docketeer’s move from seven permanent containers to one and redesigned its image scanning and resource monitoring workflows.">
+  <title>Docketeer Modernization | Andy White</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docketeer.css?v=2">
+  <link rel="stylesheet" href="docketeer-modernization.css">
+</head>
+<body class="modernization">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="case-header">
+    <a class="wordmark" href="../">Andy White<span>.</span></a>
+    <nav aria-label="Case study navigation">
+      <a href="#architecture">Architecture</a><a href="#results">Results</a><a href="#workflows">Workflows</a><a href="#release">Release</a>
+    </nav>
+    <a class="back-link" href="../#projects">Back to portfolio</a>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="modern-hero">
+      <div class="case-wrap hero-grid">
+        <div>
+          <p class="kicker">Docketeer Modernization</p>
+          <h1><span>Docketeer:</span> From seven containers to one.</h1>
+          <p class="hero-lede">Docketeer ran seven permanent containers to help developers manage their own. It’s a Docker Desktop extension for inspecting and managing local containers, images, networks, and volumes.</p>
+          <p class="hero-context">I directed an independent, AI-assisted modernization that reduced the footprint to one permanent container and redesigned image scanning and resource monitoring. The 21.0.0 release candidate stayed private.</p>
+        </div>
+
+        <figure class="topology" aria-labelledby="topology-caption">
+          <figcaption id="topology-caption">Extension architecture</figcaption>
+          <div class="topology-before">
+            <p class="diagram-label">Public 20.0.0</p>
+            <div class="container-count">
+              <strong>7 permanent containers</strong>
+              <span class="container-icons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <p>Docketeer plus six supporting services. The application image bundled the Docker CLI and a mandatory local vulnerability database.</p>
+          </div>
+          <div class="topology-after">
+            <div class="app-node">
+              <p class="diagram-label">Private 21.0.0 candidate</p>
+              <div class="container-count">
+                <strong>1 permanent container</strong>
+                <span class="container-icons" aria-hidden="true"><i></i></span>
+              </div>
+              <p>Node.js backend and two embedded SQLite databases on one worker and one persistent volume.</p>
+            </div>
+            <ul class="topology-branches">
+              <li><strong>Docker Engine</strong><span>The backend calls the local Engine directly.</span></li>
+              <li class="temporary-node"><strong>Temporary scan worker</strong><span>Reuses the application image and discovers packages locally without network access.</span></li>
+              <li><strong>Google OSV</strong><span>The backend sends package coordinates for advisory matching.</span></li>
+            </ul>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-wrap case-section" id="architecture">
+      <p class="kicker">Architecture</p>
+      <h2>Put local data behind one worker.</h2>
+      <div class="decision-grid">
+        <div>
+          <h3>Why I returned</h3>
+          <p>In March 2024, I contributed image vulnerability visibility, historical scan persistence, and time-series visualization as part of <a href="docketeer.html">Docketeer Team 18</a>. When I returned independently, monitoring, dashboards, caching, and snapshots each depended on separate services. Scan history also needed a separately supplied MongoDB. A local tool was carrying the setup and recovery costs of a much larger system.</p>
+          <p>I set the modernization goals and constraints, chose the architecture and product tradeoffs, and reviewed the implementations and experimental evidence. Agents implemented changes and ran experiments under my direction.</p>
+        </div>
+        <div>
+          <h3>What I kept local</h3>
+          <p>I chose two embedded SQLite databases after reviewing tests of interrupted writes, growing write-ahead logs, and independent restores. Saved scans and snapshots live apart from short-lived telemetry. A dedicated worker keeps synchronous database operations off the HTTP event loop. Direct Engine calls also let me remove the packaged CLI from resource operations. Consolidation meant fewer services to ship, store, and keep running.</p>
+          <p>I traded 1.123 GB of mandatory preloaded advisory data in the public stack for zero in the candidate. The scan worker still needs temporary storage for local image export and discovery. Fresh OSV matching requires consent and network access, and package coordinates can disclose private package names. Discovery can also miss standalone binaries.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-band" id="results">
+      <div class="case-wrap case-section">
+        <p class="kicker">Measured impact</p>
+        <h2>What got smaller. What got faster.</h2>
+        <p class="section-intro">These measurements come from the November 28, 2026 Phase 7 candidate (<code>6fcb6fa0</code>). I matched each comparison to its own baseline. The workflow previews below came later.</p>
+
+        <div class="measurement-grid">
+          <div class="measurement-tables">
+            <div class="table-group">
+              <h3 id="storage-label">Architecture and storage</h3>
+              <p id="storage-scope">Public 20.0.0 stack. Allocated blocks measured in separate, fresh Linux guests with the same Engine storage model.</p>
+              <table aria-labelledby="storage-label" aria-describedby="storage-scope">
+                <thead><tr><th scope="col">Measure</th><th scope="col">Earlier</th><th scope="col">Candidate</th><th scope="col">Change</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Permanent containers</th><td>7</td><td>1</td><td>6 fewer</td></tr>
+                  <tr><th scope="row">Fresh allocated Linux filesystem storage</th><td>3.288 GB</td><td>0.330 GB</td><td>89.97% less</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-group">
+              <h3 id="delivery-label">Delivery and frontend builds</h3>
+              <p id="delivery-scope">Layer payload counts distinct compressed AMD64 layer bodies from the public 20.0.0 stack. JavaScript uses the upstream source build and gzip level 6 per file.</p>
+              <table aria-labelledby="delivery-label" aria-describedby="delivery-scope">
+                <thead><tr><th scope="col">Measure</th><th scope="col">Earlier</th><th scope="col">Candidate</th><th scope="col">Change</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Cold AMD64 compressed layer payload</th><td>655.05 MB</td><td>82.84 MB</td><td>87.35% smaller</td></tr>
+                  <tr><th scope="row">Initial HTML-linked JavaScript, gzipped</th><td>396,259 B</td><td>99,733 B</td><td>74.83% smaller</td></tr>
+                  <tr><th scope="row">All emitted JavaScript, gzipped</th><td>396,466 B</td><td>296,558 B</td><td>25.20% smaller</td></tr>
+                </tbody>
+              </table>
+              <p class="measurement-note">Routes load additional chunks. Deferring route and chart code reduced the entry assets more than the full build.</p>
+            </div>
+            <div class="table-group">
+              <h3 id="dependency-label">Dependencies</h3>
+              <p id="dependency-scope">Upstream source baseline. Direct npm names are deduplicated across package roots. Both clean backend installs used the same production-only procedure on x64 macOS.</p>
+              <table aria-labelledby="dependency-label" aria-describedby="dependency-scope">
+                <thead><tr><th scope="col">Measure</th><th scope="col">Earlier</th><th scope="col">Candidate</th><th scope="col">Change</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Distinct direct npm package names</th><td>51</td><td>29</td><td>43.14% fewer</td></tr>
+                  <tr><th scope="row">Clean backend production dependency install</th><td>24.84 MB</td><td>2.32 MB</td><td>≈90.7% smaller</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <figure class="latency">
+            <figcaption>
+              <p class="kicker">Performance</p>
+              <h3>Scan-history query latency</h3>
+              <p>Paired 32-record workload against the Phase 5 SQLite implementation. The two workers returned matching responses.</p>
+            </figcaption>
+            <div class="latency-group">
+              <p><strong>Median</strong><span>≈84.9% lower</span></p>
+              <div class="bar-row"><span>Phase 5</span><strong>116.27 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:72.66875%"></span></div></div>
+              <div class="bar-row candidate-bar"><span>Candidate</span><strong>17.53 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:10.95625%"></span></div></div>
+            </div>
+            <div class="latency-group">
+              <p><strong>95th percentile</strong><span>≈81.1% lower</span></p>
+              <div class="bar-row"><span>Phase 5</span><strong>154.07 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:96.29375%"></span></div></div>
+              <div class="bar-row candidate-bar"><span>Candidate</span><strong>29.10 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:18.1875%"></span></div></div>
+            </div>
+            <div class="latency-axis" aria-hidden="true"><span>0</span><span>80</span><span>160 ms</span></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow-band" id="workflows">
+      <div class="case-wrap case-section">
+        <p class="kicker">Product design · Later local preview</p>
+        <h2>Make the next step clear.</h2>
+        <div class="image-workflow">
+          <div class="workflow-copy">
+            <p class="kicker">Images</p>
+            <h3>What’s happening, and what needs my attention?</h3>
+            <p>The earlier scan screen showed motion, but I had to infer which image was active, what had finished, and whether a failure meant losing the batch. Completed cards could suddenly grow wider.</p>
+            <p>I kept card widths stable and gave each image a visible state: waiting, scanning, finished, or failed. During a slow batch, users can see what is still running. After a partial failure, they can save successful results and retry only the failed images.</p>
+            <p>I used severity labels and counts alongside color. A summary leads to an advisory table when a package needs a closer look.</p>
+          </div>
+          <figure class="product-figure image-example">
+            <div class="product-stage">
+              <img src="../assets/projects/docketeer-modernization/image-card.webp" width="816" height="856" alt="Finished image scan with labeled severity counts, the selected High category showing its top packages, and Chart and Table actions apart from Remove." loading="lazy">
+            </div>
+            <figcaption><strong>Finished scan · Later local preview.</strong> Selecting High surfaces the packages behind that count. Table opens the findings for investigation. Remove sits apart from those inspection actions.</figcaption>
+          </figure>
+        </div>
+
+        <div class="metrics-workflow">
+          <div class="workflow-copy">
+            <p class="kicker">Metrics</p>
+            <h3>Which container is responsible, and what changed?</h3>
+            <p>I arranged the workflow around three decisions. Spot pressure in the CPU, memory, filesystem, or health gauges. Rank observed containers by CPU or memory. Select a container to open its history with that measurement already selected.</p>
+          </div>
+          <div class="metrics-start">
+            <figure class="product-figure metrics-overview">
+              <div class="product-stage">
+                <picture>
+                  <source media="(max-width: 950px)" srcset="../assets/projects/docketeer-modernization/metrics-overview-phone.webp" width="585" height="1146">
+                  <img src="../assets/projects/docketeer-modernization/metrics-overview.webp" width="1440" height="517" alt="Metrics overview with labeled CPU, memory, filesystem, and container health gauges and threshold status." loading="lazy">
+                </picture>
+              </div>
+              <figcaption><strong>Overview · Later local preview.</strong> Each gauge pairs a reading with its threshold so a user can see what warrants a closer look.</figcaption>
+            </figure>
+            <figure class="product-figure">
+              <div class="product-stage">
+                <img src="../assets/projects/docketeer-modernization/top-containers.webp" width="716" height="516" alt="Top containers ranked by CPU with a Memory toggle and selectable rows. Container names are masked." loading="lazy">
+              </div>
+              <figcaption><strong>Ranking · Later local preview.</strong> Selecting a row carries the chosen metric into history. Local container names are masked.</figcaption>
+            </figure>
+          </div>
+          <div class="history-iteration">
+            <div class="workflow-copy">
+              <h4>Give each container its own scale.</h4>
+              <p>When I overlaid a quiet container below 1% CPU with a busier one near 65%, the quiet trend looked flat. I gave each container a labeled vertical scale and kept the same time window. The traces show when activity changed. The labeled readings show how much.</p>
+            </div>
+            <figure class="product-figure">
+              <div class="product-stage">
+                <picture>
+                  <source media="(max-width: 950px)" srcset="../assets/projects/docketeer-modernization/container-history-phone.webp" width="486" height="1115">
+                  <img src="../assets/projects/docketeer-modernization/container-history.webp" width="1482" height="473" alt="Two container CPU histories over the same time window. A quiet container spikes on a 0 to 1% scale, while a busier container fluctuates around 65% on a 0 to 70% scale." loading="lazy">
+                </picture>
+              </div>
+              <figcaption><strong>Resource history · Later local preview.</strong> The quiet plot (left or top) uses 0–1% of one CPU. The busier plot uses 0–70%. Both show the same time window. Local container names have been removed.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-wrap case-section release" id="release">
+      <p class="kicker">Release decision</p>
+      <h2>I held the release.</h2>
+      <div class="decision-grid">
+        <div>
+          <h3>What the checkpoint verified</h3>
+          <p>The Phase 7 candidate passed 328 tests across 35 suites. All 32 standalone Lighthouse accessibility snapshots scored 100 across eight routes, two viewport widths, and two themes.</p>
+        </div>
+        <div>
+          <h3>What still needed evidence</h3>
+          <p>On November 29, 2026, the AMD64 and ARM64 production images built from <code>1158d459</code> were scanned separately by digest. Each returned one critical and 15 high OSV package matches. I reviewed the shipped components and evidence of exposure. Some exposure questions remained open, and Debian 13 listed no fixed package for those matches that day. Native ARM64 and installed Docker Desktop qualification also remained open, so I kept the candidate private.</p>
+        </div>
+      </div>
+      <p class="reflection">I treated a package match as a reason to investigate exposure. A smaller package and passing tests answered questions I could measure. Shipping required evidence from the environments where people would use it.</p>
+      <div class="release-links">
+        <a href="../#contact">Get in touch →</a>
+        <a href="docketeer-website.html">Next project · Docketeer Website Refactor →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><a href="../about.html">About</a><span>© 2026 Andy White</span></footer>
+</body>
+</html>
