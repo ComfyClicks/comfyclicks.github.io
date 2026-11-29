@@ -54,7 +54,7 @@
   outline-color: var(--cyan);
 }
 
-.modern-hero .hero-jump:focus-visible {
+.modernization .modern-hero a:focus-visible {
   outline-color: var(--cyan);
 }
 
