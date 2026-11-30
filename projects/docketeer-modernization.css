@@ -392,6 +392,7 @@
 }
 
 .table-group table {
+  margin-top: .8rem;
   width: 100%;
   border-spacing: 0;
   table-layout: fixed;
