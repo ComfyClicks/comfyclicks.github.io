@@ -46,11 +46,10 @@
       <div class="case-wrap case-section">
         <p class="kicker">Measured impact</p>
         <h2>Before and after</h2>
-        <p class="section-intro">November 28, 2026 · Phase 7 candidate <code>6fcb6fa0</code></p>
         <dl class="outcomes">
           <div><dt>Permanent containers</dt><dd>7 → 1</dd><dd class="outcome-scope">Public 20.0.0 stack to candidate</dd></div>
           <div><dt>Fresh allocated Linux storage</dt><dd>3.288 → 0.330 GB</dd><dd class="outcome-scope">89.97% less against public 20.0.0</dd></div>
-          <div><dt>Scan-history query p95</dt><dd>154.07 → 29.10 ms</dd><dd class="outcome-scope">≈81.1% lower in a paired Phase 5 benchmark</dd></div>
+          <div><dt>Scan-history query p95</dt><dd>154.07 → 29.10 ms</dd><dd class="outcome-scope">≈81.1% lower in a paired scan-history benchmark</dd></div>
         </dl>
 
         <div class="measurement-grid">
@@ -96,16 +95,16 @@
             <figcaption>
               <p class="kicker">Performance</p>
               <h3>Scan-history query latency</h3>
-              <p>Paired 32-record workload against the Phase 5 SQLite implementation. The two workers returned matching responses.</p>
+              <p>Paired 32-record workload against an earlier SQLite implementation. The two workers returned matching responses.</p>
             </figcaption>
             <div class="latency-group">
               <p><strong>Median</strong><span>≈84.9% lower</span></p>
-              <div class="bar-row"><span>Phase 5</span><strong>116.27 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:72.66875%"></span></div></div>
+              <div class="bar-row"><span>Earlier implementation</span><strong>116.27 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:72.66875%"></span></div></div>
               <div class="bar-row candidate-bar"><span>Candidate</span><strong>17.53 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:10.95625%"></span></div></div>
             </div>
             <div class="latency-group">
               <p><strong>95th percentile</strong><span>≈81.1% lower</span></p>
-              <div class="bar-row"><span>Phase 5</span><strong>154.07 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:96.29375%"></span></div></div>
+              <div class="bar-row"><span>Earlier implementation</span><strong>154.07 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:96.29375%"></span></div></div>
               <div class="bar-row candidate-bar"><span>Candidate</span><strong>29.10 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:18.1875%"></span></div></div>
             </div>
             <div class="latency-axis" aria-hidden="true"><span>0</span><span>80</span><span>160 ms</span></div>
@@ -155,7 +154,7 @@
           </div>
           <div>
             <h3>My role</h3>
-            <p>In March 2024 I contributed vulnerability visibility, scan persistence, and time-series visualization on <a href="docketeer.html">Docketeer Team 18</a>. For this independent modernization I set the goals, chose the tradeoffs, and reviewed evidence. Agents implemented changes and ran experiments under my direction.</p>
+            <p>I previously contributed vulnerability visibility, scan persistence, and time-series visualization on <a href="docketeer.html">Docketeer Team 18</a>. For this independent modernization I set the goals, chose the tradeoffs, and reviewed evidence. Agents implemented changes and ran experiments under my direction.</p>
           </div>
         </div>
       </div>
@@ -222,11 +221,11 @@
       <div class="decision-grid">
         <div>
           <h3>What the checkpoint verified</h3>
-          <p>The Phase 7 candidate passed 328 tests across 35 suites. All 32 standalone Lighthouse accessibility snapshots scored 100 across eight routes, two viewport widths, and two themes.</p>
+          <p>The candidate passed 328 tests across 35 suites. All 32 standalone Lighthouse accessibility snapshots scored 100 across eight routes, two viewport widths, and two themes.</p>
         </div>
         <div>
           <h3>What still needed evidence</h3>
-          <p>On November 29, 2026, separate scans by digest of the AMD64 and ARM64 production images from <code>1158d459</code> each found one critical and 15 high OSV package matches. I reviewed shipped components, available fixes, and exposure. Exposure questions, native ARM64, and installed Docker Desktop qualification remained open.</p>
+          <p>At the release review, separate scans by digest of the AMD64 and ARM64 production images each found one critical and 15 high OSV package matches. I reviewed shipped components, available fixes, and exposure. Exposure questions, native ARM64, and installed Docker Desktop qualification remained open.</p>
         </div>
       </div>
       <p class="reflection">A package match gave me a place to investigate exposure. Shipping requires evidence from the actual images and the environments where people will run them.</p>
@@ -237,6 +236,6 @@
     </section>
   </main>
 
-  <footer><a href="../about.html">About</a><span>© 2026 Andy White</span></footer>
+  <footer><a href="../about.html">About</a><span>© Andy White</span></footer>
 </body>
 </html>
