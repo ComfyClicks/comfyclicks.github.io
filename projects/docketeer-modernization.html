@@ -9,7 +9,7 @@
   <title>Docketeer Modernization | Andy White</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="docketeer.css?v=2">
-  <link rel="stylesheet" href="docketeer-modernization.css?v=3">
+  <link rel="stylesheet" href="docketeer-modernization.css?v=4">
 </head>
 <body class="modernization">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -159,7 +159,7 @@
         <div class="architecture-decisions">
           <div>
             <h3>Consolidate local storage</h3>
-            <p>I chose SQLite after checking how it handled interrupted writes, growing logs, and backup restores. A dedicated worker handles database operations so requests remain responsive. Communicating directly with Docker Engine removed the need to package the Docker CLI.</p>
+            <p>I replaced separate database services with SQLite to keep storage inside the application. I checked that data could be recovered after interrupted saves and restored from backups. Database work runs separately so the app stays responsive.</p>
           </div>
           <div>
             <h3>Reduce the scanner’s footprint</h3>
