@@ -611,12 +611,6 @@
   color: var(--white);
 }
 
-.metrics-workflow {
-  margin-top: clamp(2.5rem, 7vw, 6rem);
-  padding-top: clamp(1.6rem, 4vw, 3.5rem);
-  border-top: 1px solid var(--rule);
-}
-
 .metrics-workflow > .workflow-copy {
   max-width: 64ch;
 }
