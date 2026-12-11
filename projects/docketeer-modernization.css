@@ -270,13 +270,26 @@
 }
 
 .case-section {
-  padding-block: clamp(3.65rem, 7vw, 7rem);
+  --section-space: clamp(3rem, 6vw, 6rem);
+  padding-block: var(--section-space);
+}
+
+#architecture {
+  padding-bottom: var(--section-space);
+}
+
+#security {
+  padding-top: 0;
 }
 
 .case-section h2 {
   margin: .75rem 0 1.25rem;
   font: 400 clamp(2.45rem, 1.55rem + 3.3vw, 5.125rem)/.96 var(--heading-face);
   letter-spacing: -.045em;
+}
+
+.case-section > h2:first-child {
+  margin-top: 0;
 }
 
 .case-section h3,
@@ -331,7 +344,6 @@
 }
 
 .results-band {
-  border-block: 1px solid var(--rule);
   background: var(--cream);
 }
 
@@ -387,7 +399,7 @@
 }
 
 .table-group + .table-group {
-  margin-top: 1.85rem;
+  margin-top: 2rem;
 }
 
 .table-group > p {

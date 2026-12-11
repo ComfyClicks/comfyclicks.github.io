@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#081521">
   <meta name="description" content="How I modernized Docketeer’s architecture and redesigned image scanning and container monitoring.">
   <title>Docketeer Modernization | Andy White</title>
+  <link rel="canonical" href="https://andywhite.cv/projects/docketeer-modernization.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="docketeer.css?v=2">
-  <link rel="stylesheet" href="docketeer-modernization.css?v=5">
+  <link rel="stylesheet" href="docketeer-modernization.css?v=8">
 </head>
 <body class="modernization">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="case-header">
     <a class="wordmark" href="../">Andy White<span>.</span></a>
     <nav aria-label="Case study navigation">
-      <a href="#results">Results</a><a href="#architecture">Architecture</a><a href="#workflows">Workflows</a><a href="#release">Release</a>
+      <a href="#results">Results</a><a href="#architecture">Architecture</a><a href="#workflows">Workflows</a><a href="#verification">Verification</a>
     </nav>
     <a class="back-link" href="../#projects">Back to portfolio</a>
   </header>
@@ -26,7 +26,7 @@
       <div class="case-wrap hero-grid">
         <div>
           <h1><span>Docketeer</span> Modernization</h1>
-          <p class="hero-lede">I modernized Docketeer by simplifying its architecture, streamlining its dependencies, and redesigning its interface. The result is about 76% smaller and runs on one permanent container instead of seven, with 43% fewer direct dependencies, 75% less initial JavaScript, and 24% less application code.</p>
+          <p class="hero-lede">I modernized Docketeer by simplifying its architecture, streamlining its dependencies, and redesigning its interface. Docketeer now runs on one permanent container instead of seven, with an 87% smaller download, 92% fewer security findings, 67% fewer direct dependencies, 80% less initial JavaScript, and 21% less application code.</p>
           <a class="hero-jump" href="#results">See the before and after ↓</a>
         </div>
 
@@ -47,8 +47,8 @@
         <h2>Before and after</h2>
         <dl class="outcomes">
           <div><dt>Permanent containers</dt><dd>7 → 1</dd><dd class="outcome-scope">Docketeer 20.0.0 to Docketeer 21.0.0</dd></div>
-          <div><dt>Disk space on a fresh Linux setup</dt><dd>3.288 → 0.330 GB</dd><dd class="outcome-scope">89.97% less disk space</dd></div>
-          <div><dt>Scan-history</dt><dd>154.07 → 29.10 ms</dd><dd class="outcome-scope">81.11% lower response time</dd></div>
+          <div><dt>Disk space on a fresh Linux setup</dt><dd>3.285 → 0.329 GB</dd><dd class="outcome-scope">90% less disk space</dd></div>
+          <div><dt>Scan-history</dt><dd>129.42 → 0.72 ms</dd><dd class="outcome-scope">Over 99% lower p95 response time</dd></div>
         </dl>
 
         <div class="measurement-grid">
@@ -58,50 +58,86 @@
               <table aria-labelledby="storage-label">
                 <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Permanent containers</th><td>7</td><td>1</td><td>6 fewer</td></tr>
-                  <tr><th scope="row">Disk space on a fresh Linux setup</th><td>3.288 GB</td><td>0.330 GB</td><td>89.97% less</td></tr>
+                  <tr><th scope="row">Persistent containers</th><td>7</td><td>1</td><td>6 fewer</td></tr>
+                  <tr><th scope="row">Fresh allocated Linux storage</th><td>3.285 GB</td><td>0.329 GB</td><td>90% less</td></tr>
+                  <tr><th scope="row">Fresh persistent volume allocation</th><td>48.46 MB</td><td>0.102 MB</td><td>Over 99% less</td></tr>
+                  <tr><th scope="row">Mandatory local vulnerability database</th><td>1.123 GB</td><td>0 B</td><td>100% less</td></tr>
                 </tbody>
               </table>
+
             </div>
             <div class="table-group">
               <h3 id="delivery-label">Download and JavaScript size</h3>
               <table aria-labelledby="delivery-label">
                 <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Compressed image download (AMD64)</th><td>655.05 MB</td><td>82.84 MB</td><td>87.35% smaller</td></tr>
-                  <tr><th scope="row">Initial JavaScript download (compressed)</th><td>396,259 B</td><td>99,733 B</td><td>74.83% smaller</td></tr>
-                  <tr><th scope="row">Total JavaScript size (compressed)</th><td>396,466 B</td><td>296,558 B</td><td>25.20% smaller</td></tr>
+                  <tr><th scope="row">Cold AMD64 download</th><td>655.05 MB</td><td>82.96 MB</td><td>87% smaller</td></tr>
+                  <tr><th scope="row">Initial JavaScript</th><td>396,259 B</td><td>79,796 B</td><td>80% smaller</td></tr>
+                  <tr><th scope="row">All emitted JavaScript</th><td>396,466 B</td><td>119,086 B</td><td>70% smaller</td></tr>
+                  <tr><th scope="row">Cold landing-page JavaScript</th><td>396,466 B</td><td>89,453 B</td><td>77% smaller</td></tr>
+                  <tr><th scope="row">Cold Containers page JavaScript</th><td>396,466 B</td><td>85,679 B</td><td>78% smaller</td></tr>
                 </tbody>
               </table>
+
             </div>
             <div class="table-group">
               <h3 id="dependency-label">Dependencies</h3>
               <table aria-labelledby="dependency-label">
                 <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Direct npm dependencies</th><td>51</td><td>29</td><td>43.14% fewer</td></tr>
-                  <tr><th scope="row">Backend dependencies on disk</th><td>24.84 MB</td><td>2.32 MB</td><td>90.66% smaller</td></tr>
+                  <tr><th scope="row">Distinct direct npm package names, including dev tools</th><td>51</td><td>17</td><td>67% fewer</td></tr>
+                  <tr><th scope="row">Production npm dependency declarations</th><td>33</td><td>4</td><td>88% fewer</td></tr>
+                  <tr><th scope="row">Production npm lockfile entries</th><td>295</td><td>8</td><td>97% fewer</td></tr>
+                  <tr><th scope="row">Backend production npm install</th><td>24,840,894 B</td><td>0 B</td><td>100% smaller</td></tr>
+                </tbody>
+              </table>
+
+            </div>
+            <div class="table-group">
+              <h3 id="security-results-label">Security scan</h3>
+              <table aria-labelledby="security-results-label">
+                <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Security findings in the application image</th><td>617</td><td>49</td><td>92% fewer</td></tr>
                 </tbody>
               </table>
             </div>
             <div class="table-group">
               <h3 id="code-label">Code size</h3>
               <table aria-labelledby="code-label">
-                <thead><tr><th scope="col">Lines of code</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
+                <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Application code, including styles and entry files</th><td>13,871</td><td>10,547</td><td>23.96% less</td></tr>
-                  <tr><th scope="row">Tests, fixtures, and test configuration</th><td>1,806</td><td>5,258</td><td>191.14% more</td></tr>
+                  <tr><th scope="row">Application source lines</th><td>12,918</td><td>10,162</td><td>21% less</td></tr>
+                </tbody>
+              </table>
+
+            </div>
+            <div class="table-group">
+              <h3 id="page-speed-label">Page loading in standalone Chrome</h3>
+              <table aria-labelledby="page-speed-label">
+                <thead><tr><th scope="col">Time until controls are ready</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Images, first visit · median</th><td>303 ms</td><td>147 ms</td><td>51% lower</td></tr>
+                  <tr><th scope="row">Images, first visit · p95</th><td>510 ms</td><td>230 ms</td><td>55% lower</td></tr>
+                  <tr><th scope="row">Images, repeat visit · median</th><td>130 ms</td><td>73 ms</td><td>44% lower</td></tr>
+                  <tr><th scope="row">Images, repeat visit · p95</th><td>478 ms</td><td>188 ms</td><td>61% lower</td></tr>
+                  <tr><th scope="row">Containers, first visit · median</th><td>292 ms</td><td>150 ms</td><td>49% lower</td></tr>
+                  <tr><th scope="row">Containers, first visit · p95</th><td>559 ms</td><td>264 ms</td><td>53% lower</td></tr>
+                  <tr><th scope="row">Containers, repeat visit · median</th><td>222 ms</td><td>58 ms</td><td>74% lower</td></tr>
+                  <tr><th scope="row">Containers, repeat visit · p95</th><td>337 ms</td><td>90 ms</td><td>73% lower</td></tr>
                 </tbody>
               </table>
             </div>
             <div class="table-group">
-              <h3 id="testing-label">Automated testing</h3>
-              <table aria-labelledby="testing-label">
-                <thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+              <h3 id="test-growth-label">Testing improvements</h3>
+              <table aria-labelledby="test-growth-label">
+                <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
                 <tbody>
-                  <tr><td>22 passed, 5 failed, 2 skipped, and 2 suites couldn’t run.</td><td>328 passing tests across 35 suites</td></tr>
+                  <tr><th scope="row">Test results</th><td>22 passed, 5 failed, 2 skipped, and 2 suites couldn’t run.</td><td>400 passed across 38 suites</td></tr>
+                  <tr><th scope="row">Lines of tests, fixtures, and test configuration</th><td>1,806</td><td>6,262 (247% more)</td></tr>
                 </tbody>
               </table>
+
             </div>
           </div>
 
@@ -109,18 +145,25 @@
             <figcaption>
               <p class="kicker">Performance</p>
               <h3>Scan-history response time</h3>
+
             </figcaption>
             <div class="latency-group">
-              <p><strong>Median</strong><span>84.92% lower</span></p>
-              <div class="bar-row"><span>Earlier implementation</span><strong>116.27 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:72.66875%"></span></div></div>
-              <div class="bar-row candidate-bar"><span>Modernized version</span><strong>17.53 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:10.95625%"></span></div></div>
+              <p><strong>Median</strong><span>Over 99% lower</span></p>
+              <div class="bar-row"><span>Before query optimization</span><strong>107.25 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:42.9%"></span></div></div>
+              <div class="bar-row candidate-bar"><span>Docketeer 21.0.0</span><strong>0.45 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:0.18%"></span></div></div>
             </div>
             <div class="latency-group">
-              <p><strong>95th percentile</strong><span>81.11% lower</span></p>
-              <div class="bar-row"><span>Earlier implementation</span><strong>154.07 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:96.29375%"></span></div></div>
-              <div class="bar-row candidate-bar"><span>Modernized version</span><strong>29.10 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:18.1875%"></span></div></div>
+              <p><strong>95th percentile</strong><span>Over 99% lower</span></p>
+              <div class="bar-row"><span>Before query optimization</span><strong>129.42 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:51.768%"></span></div></div>
+              <div class="bar-row candidate-bar"><span>Docketeer 21.0.0</span><strong>0.72 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:0.288%"></span></div></div>
             </div>
-            <div class="latency-axis" aria-hidden="true"><span>0</span><span>80</span><span>160 ms</span></div>
+            <div class="latency-axis" aria-hidden="true"><span>0</span><span>125</span><span>250 ms</span></div>
+            <div class="latency-group">
+              <p><strong>Idle memory</strong><span>96% less</span></p>
+              <div class="bar-row"><span>Docketeer 20.0.0</span><strong>767.44 MB</strong><div class="bar-track" aria-hidden="true"><span style="--bar:95.93%"></span></div></div>
+              <div class="bar-row candidate-bar"><span>Docketeer 21.0.0</span><strong>27.66 MB</strong><div class="bar-track" aria-hidden="true"><span style="--bar:3.4575%"></span></div></div>
+            </div>
+            <div class="latency-axis" aria-hidden="true"><span>0</span><span>400</span><span>800 MB</span></div>
           </figure>
         </div>
       </div>
@@ -128,7 +171,7 @@
 
     <section class="case-wrap case-section" id="architecture">
       <p class="kicker">Architecture</p>
-      <h2>A simpler architecture to maintain</h2>
+      <h2>A simpler architecture</h2>
       <div class="architecture-grid">
         <figure class="topology" aria-labelledby="topology-caption">
           <figcaption id="topology-caption">Docketeer architecture</figcaption>
@@ -142,7 +185,7 @@
           </div>
           <div class="topology-after">
             <div class="app-node">
-              <p class="diagram-label">Docketeer 21.0.0 · Private candidate</p>
+              <p class="diagram-label">Docketeer 21.0.0</p>
               <div class="container-count">
                 <strong>1 permanent container</strong>
                 <span class="container-icons" aria-hidden="true"><i></i></span>
@@ -173,13 +216,23 @@
       </div>
     </section>
 
+    <section class="case-wrap case-section" id="security" aria-labelledby="security-title">
+      <h2 id="security-title">Dependencies and security</h2>
+      <p class="section-intro">I updated outdated packages, removed unnecessary dependencies, and modernized the codebase to reduce security risks and make future updates easier. Fewer dependencies mean less third-party code to maintain and fewer places for security problems to arise.</p>
+      <dl class="outcomes">
+        <div><dt>Production dependency declarations</dt><dd>33 → 4</dd><dd class="outcome-scope">88% fewer</dd></div>
+        <div><dt>Production npm lockfile entries</dt><dd>295 → 8</dd><dd class="outcome-scope">97% fewer</dd></div>
+        <div><dt>Security findings in the application image</dt><dd>617 → 49</dd><dd class="outcome-scope">92% fewer</dd></div>
+      </dl>
+    </section>
+
     <section class="workflow-band" id="workflows">
       <div class="case-wrap case-section">
         <div class="metrics-workflow">
           <div class="workflow-copy">
             <p class="kicker">Metrics</p>
             <h2>Which container is responsible, and what changed?</h2>
-            <p>I designed a path from the overall resource gauges to the containers behind those readings. Users can rank containers by CPU or memory, then select one to view its history with the same measurement already selected.</p>
+            <p>Users can see which containers are using the most CPU or memory, then select one to see how its usage has changed over time.</p>
           </div>
           <div class="metrics-start">
             <figure class="product-figure metrics-overview">
@@ -201,7 +254,7 @@
           <div class="history-iteration">
             <div class="workflow-copy">
               <h3>Make smaller changes visible</h3>
-              <p>A container using less than 1% CPU appeared flat beside one using nearly 65%. I gave each chart its own labeled scale while keeping the same time window. Users can see when activity changed and compare the readings to understand its magnitude.</p>
+              <p>Each container has its own chart and scale so users can see small changes.</p>
             </div>
             <figure class="product-figure">
               <div class="product-stage">
@@ -217,20 +270,10 @@
       </div>
     </section>
 
-    <section class="case-wrap case-section release" id="release">
-      <p class="kicker">Release decision</p>
-      <h2>I held the release.</h2>
-      <div class="decision-grid">
-        <div>
-          <h3>Verification results</h3>
-          <p>The candidate passed 328 tests across 35 suites. All 32 Lighthouse accessibility checks in the standalone browser scored 100, covering eight pages at two screen widths in both themes.</p>
-        </div>
-        <div>
-          <h3>Why I kept the candidate private</h3>
-          <p>The release review found one critical and 15 high OSV package matches in each production image, checked separately for AMD64 and ARM64. I reviewed the affected components, available fixes, and whether the application could encounter the vulnerable behavior. Some questions remained unresolved, along with testing on native ARM64 hardware and within Docker Desktop.</p>
-        </div>
-      </div>
-      <p class="reflection">The smaller footprint and clearer interface were substantial improvements. I kept the candidate private because the remaining security and platform questions needed answers before release.</p>
+    <section class="case-wrap case-section release" id="verification">
+      <p class="kicker">Verification</p>
+      <h2>Checked across pages, screens, and themes</h2>
+      <p class="section-intro">Docketeer passed 400 tests across 38 suites and both TypeScript checks. All 36 Lighthouse accessibility checks scored 100/100.</p>
       <div class="release-links">
         <a href="../#contact">Get in touch →</a>
         <a href="docketeer-website.html">Next project · Docketeer Website Refactor →</a>
