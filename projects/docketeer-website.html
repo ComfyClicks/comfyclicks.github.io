@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Docketeer Website Refactor | Andy White</title>
-  <meta name="description" content="A frontend overhaul that cut the public Docketeer website’s initial mobile payload by 98.7% in PageSpeed Insights lab tests.">
+  <meta name="description" content="Docketeer website modernization: 98.4% less initial JavaScript, 68% fewer direct dependencies, and local Lighthouse scores of 100 on mobile and desktop.">
   <meta name="theme-color" content="#081521">
   <link rel="canonical" href="https://andywhite.cv/projects/docketeer-website.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Docketeer Website Refactor | Andy White">
-  <meta property="og:description" content="Canvas motion, deferred demos, and measured performance gains on the public Docketeer website.">
+  <meta property="og:description" content="Static HTML, 98.4% less initial JavaScript, and local Lighthouse scores of 100 on mobile and desktop.">
   <meta property="og:url" content="https://andywhite.cv/projects/docketeer-website.html">
   <meta property="og:image" content="https://andywhite.cv/assets/projects/docketeer-website/desktop-hero-1200.webp">
   <meta property="og:image:alt" content="Docketeer website hero with a whale mascot against a star field">
@@ -38,10 +38,10 @@
         <p class="kicker">Open-source frontend engineering</p>
         <h1>Docketeer website refactor</h1>
         <p class="tagline">Modernizing Docketeer.io</p>
-        <p class="lede">I overhauled Docketeer’s public website, updating its aging stack and reworking how it loaded and displayed demos. The refactor brought the project from <strong>31 to 19 direct dependencies</strong>. Payload fell <strong>98.7%</strong> and performance score rose <strong>104%</strong>.</p>
+        <p class="lede">I modernized Docketeer’s public website by updating its dependencies and replacing React and Sass with static HTML, TypeScript and CSS. Direct dependencies fell from <strong>31 to 10</strong>, and initial JavaScript shrank <strong>98.4%</strong>. Local Lighthouse performance scores reached <strong>100 on mobile and desktop</strong>.</p>
         <div class="hero-actions">
           <a class="button button-solid" href="https://docketeer.io/">Visit Docketeer ↗</a>
-          <a class="text-link" href="https://github.com/ComfyClicks/Docketeer-Website-2024/pull/4">View merged PR #4 ↗</a>
+          <a class="text-link" href="https://github.com/ComfyClicks/Docketeer-Website-2024/tree/edc4c36462c5421a9d953940f63a48f3077b56fb">View source ↗</a>
         </div>
       </div>
       <figure class="hero-media screen-stage screen-stage-dark" id="star-preview">
@@ -63,8 +63,8 @@
     <section class="story-section refactor-section" id="decisions" aria-labelledby="refactor-title">
       <div class="story-heading"><p class="kicker">Site modernization</p><h2 id="refactor-title">What changed</h2></div>
       <div class="story-copy">
-        <p>Docketeer’s website now loads with far less data and is easier to use on mobile or with a keyboard. A lighter Canvas backdrop and optimized images reduce the work of loading the page. Demo videos wait until needed, and the player reserves space so the page stays steady as media loads. I repaired the mobile menu, section links, and keyboard focus, and added controls for playback and motion.</p>
-        <p>I updated React, Vite, and TypeScript, cut direct dependencies from 31 to 19, and reduced source and styles by 23% by consolidating shared code and simplifying stylesheets. I added unit and browser tests, GitHub Actions build checks, and production verification, and updated search and sharing metadata, the sitemap, and security headers.</p>
+        <p>I replaced React with static HTML and small TypeScript modules for navigation, demos and animation, so the hero can load before JavaScript. Optimized images and on-demand video loading reduce downloads. Demo players reserve space to keep the page steady, pause offscreen and respect reduced motion. I repaired the mobile menu, section links and keyboard focus.</p>
+        <p>I cut direct dependencies from 31 to 10, replaced Sass with plain CSS and CSS Modules, and updated Vite and TypeScript. UI tests now run in Playwright, and logic tests use Node’s built-in runner. The project also includes linting, type checks, automated build checks, security headers and optional Vercel monitoring.</p>
       </div>
       <figure class="feature-card refactor-demo">
         <video controls playsinline loading="lazy" preload="none" width="1280" height="720" poster="../assets/projects/docketeer-website/demo-walkthrough-poster.webp" aria-label="Docketeer walkthrough showing how to select, play, and stop demos">
@@ -76,7 +76,7 @@
     </section>
 
     <section class="release-section" id="results">
-      <div class="section-title"><p class="kicker">Measured results</p><h2>Smaller loads. Less layout shift.</h2></div>
+      <div class="section-title"><p class="kicker">Saved live-site lab results</p><h2>Smaller loads. Less layout shift.</h2><p>These PageSpeed Insights reports compare the original website with an earlier deployed refactor. Each device has one simulated lab run before and after. The latest local measurements are shown separately below.</p></div>
       <div class="results-tabs" role="tablist" aria-label="Ways to view the measured results" hidden>
         <button type="button" role="tab" id="results-bars-tab" aria-selected="true" aria-controls="results-bars">Before &amp; after</button>
         <button type="button" role="tab" id="results-change-tab" aria-selected="false" aria-controls="results-change" tabindex="-1">Change</button>
@@ -168,23 +168,6 @@
             </dl>
           </div>
         </article>
-        <article class="metric-chart">
-          <h3>Codebase</h3>
-          <div class="metric-device">
-            <h4>Direct dependencies <span>39% fewer</span></h4>
-            <dl>
-              <div class="metric-row before"><dt>Before</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 100%"></span></span><span class="metric-value">31</span></dd></div>
-              <div class="metric-row after"><dt>After</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 61.2903%"></span></span><span class="metric-value">19</span></dd></div>
-            </dl>
-          </div>
-          <div class="metric-device">
-            <h4>Source and styles <span>23% fewer lines</span></h4>
-            <dl>
-              <div class="metric-row before"><dt>Before</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 100%"></span></span><span class="metric-value">2,157 lines</span></dd></div>
-              <div class="metric-row after"><dt>After</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 76.8660%"></span></span><span class="metric-value">1,658 lines</span></dd></div>
-            </dl>
-          </div>
-        </article>
       </div>
       <div id="results-change" role="tabpanel" aria-labelledby="results-change-tab" hidden></div>
       <div id="results-table" role="tabpanel" aria-labelledby="results-table-tab" hidden></div>
@@ -192,24 +175,74 @@
         <h3 id="dependency-changes-title">Dependency changes</h3>
         <dl>
           <div><dt>Star field</dt><dd><strong>Three.js and React Three Fiber → Canvas 2D</strong><br>The animation now runs on a browser API with no 3D library.</dd></div>
-          <div><dt>Unit testing</dt><dd><strong>Jest, Babel, and ts-jest → Vitest</strong><br>The test setup now uses the same toolchain as the Vite build.</dd></div>
+          <div><dt>Testing</dt><dd><strong>Jest, Babel, ts-jest and Vitest → Node and Playwright</strong><br>Logic tests use Node’s built-in runner. UI behavior is checked in a real browser, without DOM Testing Library or React test helpers.</dd></div>
           <div><dt>Linting</dt><dd><strong>ESLint and its plugins → Oxlint</strong><br>One tool replaced the previous linter and plugin setup.</dd></div>
-          <div><dt>Removed</dt><dd>React Router, React Scroll, React Spring, and the Intersection Observer polyfill.</dd></div>
-          <div><dt>Core upgrades</dt><dd>React 18 → 19, Vite 4 → 8, and TypeScript 5 → 7.</dd></div>
+          <div><dt>Page rendering</dt><dd><strong>React → static HTML and TypeScript</strong><br>Page templates generate HTML during the build. Native browser controls handle navigation and demos.</dd></div>
+          <div><dt>Styles</dt><dd><strong>Sass → plain CSS and CSS Modules</strong><br>The styles keep the same appearance without the Sass compiler.</dd></div>
+          <div><dt>Removed</dt><dd>React, React DOM, React Router, React Scroll, React Spring, React Three Fiber, Sass, unused test helpers and the Intersection Observer polyfill.</dd></div>
+          <div><dt>Core upgrades</dt><dd>Vite 4 → 8 and TypeScript 5 → 7. Vercel Analytics and Speed Insights remain available as optional integrations.</dd></div>
           <div><dt>Build environment</dt><dd>Standardized the build on Node.js 26 and npm 11.</dd></div>
         </dl>
-        <p><a href="https://github.com/ComfyClicks/Docketeer-Website-2024/compare/22d612c...39eaf7d">Compare the source commits ↗</a></p>
+        <p><a href="https://github.com/ComfyClicks/Docketeer-Website-2024/compare/22d612c...edc4c36">Compare the source commits ↗</a></p>
       </section>
       <div class="results-source">
-        <p><a href="https://pagespeed.web.dev/analysis/https-docketeer-io/i0lpiykegx?form_factor=mobile">Pre-release PageSpeed Insights audit ↗</a> <a href="https://pagespeed.web.dev/analysis/https-docketeer-io/4vt9sbw5yz?form_factor=desktop">Post-release PageSpeed Insights audit ↗</a></p>
+        <p><a href="https://pagespeed.web.dev/analysis/https-docketeer-io/i0lpiykegx?form_factor=mobile">Pre-release PageSpeed Insights audit ↗</a> <a href="https://pagespeed.web.dev/analysis/https-docketeer-io/21bvr2s97g?form_factor=desktop">Post-release PageSpeed Insights audit ↗</a></p>
+      </div>
+    </section>
+
+
+    <section class="release-section" id="local-results" aria-labelledby="local-results-title">
+      <div class="section-title"><p class="kicker">Latest local measurements</p><h2 id="local-results-title">A smaller build. A simpler stack.</h2><p>These measurements cover the current source at commit <a href="https://github.com/ComfyClicks/Docketeer-Website-2024/commit/edc4c36462c5421a9d953940f63a48f3077b56fb">edc4c36</a>. They are local laboratory results, separate from the saved live-site reports above.</p></div>
+      <div class="results-grid">
+        <article class="metric-chart">
+          <h3>Lighthouse performance</h3>
+          <div class="metric-device"><h4>Mobile</h4><dl>
+              <div class="metric-row after"><dt>Median</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 100%"></span></span><span class="metric-value">100 / 100</span></dd></div>
+          </dl></div>
+          <div class="metric-device"><h4>Desktop</h4><dl>
+              <div class="metric-row after"><dt>Median</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 100%"></span></span><span class="metric-value">100 / 100</span></dd></div>
+          </dl></div>
+        </article>
+        <article class="metric-chart">
+          <h3>Build output</h3>
+          <div class="metric-device">
+            <h4>Initial JavaScript <span>98.4% smaller</span></h4>
+            <dl>
+              <div class="metric-row before"><dt>Before</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 100%"></span></span><span class="metric-value">671.3 kB</span></dd></div>
+              <div class="metric-row after"><dt>After</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 1.6498%"></span></span><span class="metric-value">11.1 kB</span></dd></div>
+            </dl>
+          </div>
+          <div class="metric-device">
+            <h4>Complete website <span>90.9% smaller</span></h4>
+            <dl>
+              <div class="metric-row before"><dt>Before</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 100%"></span></span><span class="metric-value">94.64 MB</span></dd></div>
+              <div class="metric-row after"><dt>After</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 9.0659%"></span></span><span class="metric-value">8.58 MB</span></dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="metric-chart">
+          <h3>Direct dependencies</h3>
+          <div class="metric-device">
+            <h4>Declared packages <span>68% fewer</span></h4>
+            <dl>
+              <div class="metric-row before"><dt>Before</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 100%"></span></span><span class="metric-value">31</span></dd></div>
+              <div class="metric-row after"><dt>After</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 32.2581%"></span></span><span class="metric-value">10</span></dd></div>
+            </dl>
+          </div>
+          <div class="metric-device"><p>The remaining ten packages include two Vercel integrations and eight build or testing tools.</p></div>
+        </article>
+      </div>
+      <div class="results-source">
+        <p>Lighthouse scores are medians of three cold runs per device profile on macOS, using Lighthouse 13.6.0, Chromium 159 and simulated throttling. Build sizes compare the original source, <code>22d612c</code>, with the current refactor under Node 26.12.1 and npm 11.20.0. Sizes are uncompressed files and displayed values are rounded.</p>
+        <p><a href="https://github.com/ComfyClicks/Docketeer-Website-2024/blob/edc4c36462c5421a9d953940f63a48f3077b56fb/docs/2026-REFACTOR.md">Measurement methods and technical report ↗</a></p>
       </div>
     </section>
 
     <section class="story-section release-story">
-      <div class="story-heading"><p class="kicker"><time datetime="2026-11-21">November 21, 2026</time></p><h2>Release</h2></div>
+      <div class="story-heading"><p class="kicker">Quality checks</p><h2>Verified behavior</h2></div>
       <div class="story-copy">
-        <p>The production release passed 20 deployment artifact checks and 19 desktop and mobile smoke tests.</p>
-        <p><a href="https://github.com/ComfyClicks/Docketeer-Website-2024/blob/master/docs/2026-REFACTOR.md">Technical report ↗</a></p>
+        <p>The current refactor passed 16 Node logic tests, nine CI-policy tests and 33 Chromium browser checks. Five before-and-after screenshot pairs matched byte for byte across desktop, mobile and narrow layouts. The dependency audit reported zero vulnerabilities.</p>
+        <p><a href="https://github.com/ComfyClicks/Docketeer-Website-2024/blob/edc4c36462c5421a9d953940f63a48f3077b56fb/docs/2026-REFACTOR.md">Technical report ↗</a></p>
         <p><a href="docketeer.html">Explore the Docketeer 18 application case study →</a></p>
       </div>
     </section>
