@@ -26,7 +26,7 @@
       <div class="case-wrap hero-grid">
         <div>
           <h1><span>Docketeer</span> Modernization</h1>
-          <p class="hero-lede">I modernized Docketeer by simplifying its architecture, streamlining its dependencies, and redesigning its interface. Docketeer now runs on one permanent container instead of seven, with an 87% smaller download, 92% fewer security findings, 67% fewer direct dependencies, 80% less initial JavaScript, and 21% less application code.</p>
+          <p class="hero-lede">I modernized Docketeer by simplifying its architecture, streamlining its dependencies, and redesigning its interface. Docketeer now runs on one permanent container instead of seven, with an 87% smaller download, 92% fewer image vulnerability matches, 67% fewer direct dependencies, 80% less initial JavaScript, and 21% less application code.</p>
           <a class="hero-jump" href="#results">See the before and after ↓</a>
         </div>
 
@@ -45,6 +45,7 @@
       <div class="case-wrap case-section">
         <p class="kicker">Measured impact</p>
         <h2>Before and after</h2>
+        <p class="section-intro">These saved measurements compare the Docketeer 20.0.0 application with the Docketeer 21 candidate at revision <code>845cf57f</code>. Image and runtime figures use the published 20.0.0 stack; source, dependency and JavaScript figures use a rebuild of its archived source. They are separate from the public website’s performance results. Sizes use decimal units and displayed values are rounded.</p>
         <dl class="outcomes">
           <div><dt>Permanent containers</dt><dd>7 → 1</dd><dd class="outcome-scope">Docketeer 20.0.0 to Docketeer 21.0.0</dd></div>
           <div><dt>Disk space on a fresh Linux setup</dt><dd>3.285 → 0.329 GB</dd><dd class="outcome-scope">90% less disk space</dd></div>
@@ -60,7 +61,7 @@
                 <tbody>
                   <tr><th scope="row">Persistent containers</th><td>7</td><td>1</td><td>6 fewer</td></tr>
                   <tr><th scope="row">Fresh allocated Linux storage</th><td>3.285 GB</td><td>0.329 GB</td><td>90% less</td></tr>
-                  <tr><th scope="row">Fresh persistent volume allocation</th><td>48.46 MB</td><td>0.102 MB</td><td>Over 99% less</td></tr>
+                  <tr><th scope="row">Fresh persistent volume allocation</th><td>48.46 MB</td><td>102 kB</td><td>Over 99% less</td></tr>
                   <tr><th scope="row">Mandatory local vulnerability database</th><td>1.123 GB</td><td>0 B</td><td>100% less</td></tr>
                 </tbody>
               </table>
@@ -68,14 +69,15 @@
             </div>
             <div class="table-group">
               <h3 id="delivery-label">Download and JavaScript size</h3>
+              <p>JavaScript sizes use gzip level 6 compression.</p>
               <table aria-labelledby="delivery-label">
                 <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">Cold AMD64 download</th><td>655.05 MB</td><td>82.96 MB</td><td>87% smaller</td></tr>
-                  <tr><th scope="row">Initial JavaScript</th><td>396,259 B</td><td>79,796 B</td><td>80% smaller</td></tr>
-                  <tr><th scope="row">All emitted JavaScript</th><td>396,466 B</td><td>119,086 B</td><td>70% smaller</td></tr>
-                  <tr><th scope="row">Cold landing-page JavaScript</th><td>396,466 B</td><td>89,453 B</td><td>77% smaller</td></tr>
-                  <tr><th scope="row">Cold Containers page JavaScript</th><td>396,466 B</td><td>85,679 B</td><td>78% smaller</td></tr>
+                  <tr><th scope="row">Initial JavaScript</th><td>396.3 kB</td><td>79.8 kB</td><td>80% smaller</td></tr>
+                  <tr><th scope="row">All emitted JavaScript</th><td>396.5 kB</td><td>119.1 kB</td><td>70% smaller</td></tr>
+                  <tr><th scope="row">Cold landing-page JavaScript</th><td>396.5 kB</td><td>89.5 kB</td><td>77% smaller</td></tr>
+                  <tr><th scope="row">Cold Containers page JavaScript</th><td>396.5 kB</td><td>85.7 kB</td><td>78% smaller</td></tr>
                 </tbody>
               </table>
 
@@ -88,17 +90,18 @@
                   <tr><th scope="row">Distinct direct npm package names, including dev tools</th><td>51</td><td>17</td><td>67% fewer</td></tr>
                   <tr><th scope="row">Production npm dependency declarations</th><td>33</td><td>4</td><td>88% fewer</td></tr>
                   <tr><th scope="row">Production npm lockfile entries</th><td>295</td><td>8</td><td>97% fewer</td></tr>
-                  <tr><th scope="row">Backend production npm install</th><td>24,840,894 B</td><td>0 B</td><td>100% smaller</td></tr>
+                  <tr><th scope="row">Backend production npm install</th><td>24.84 MB</td><td>0 B</td><td>100% smaller</td></tr>
                 </tbody>
               </table>
 
             </div>
             <div class="table-group">
               <h3 id="security-results-label">Security scan</h3>
+              <p>A paired Grype 0.122.1 scan used the same advisory database for both AMD64 application images. Counts are package–vulnerability matches, so one advisory can match multiple packages. Separate services are excluded.</p>
               <table aria-labelledby="security-results-label">
                 <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Security findings in the application image</th><td>617</td><td>49</td><td>92% fewer</td></tr>
+                  <tr><th scope="row">Vulnerability matches in the application image</th><td>617</td><td>49</td><td>92% fewer</td></tr>
                 </tbody>
               </table>
             </div>
@@ -114,6 +117,7 @@
             </div>
             <div class="table-group">
               <h3 id="page-speed-label">Page loading in standalone Chrome</h3>
+              <p>Median and p95 timings cover 20 visits per version and cache state after two warm-up rounds, using the same three-item inventory fixture. They measure when controls become usable and exclude Engine latency, scan completion and Docker Desktop startup.</p>
               <table aria-labelledby="page-speed-label">
                 <thead><tr><th scope="col">Time until controls are ready</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
                 <tbody>
@@ -145,6 +149,7 @@
             <figcaption>
               <p class="kicker">Performance</p>
               <h3>Scan-history response time</h3>
+              <p>A local benchmark compared the SQLite worker before query optimization with the final image’s worker: three runs, 60 timed pairs and a 32-record page of synthetic data.</p>
 
             </figcaption>
             <div class="latency-group">
@@ -160,6 +165,7 @@
             <div class="latency-axis" aria-hidden="true"><span>0</span><span>125</span><span>250 ms</span></div>
             <div class="latency-group">
               <p><strong>Idle memory</strong><span>96% less</span></p>
+              <p>Median service working sets from 16 samples per stack in separate two-vCPU AMD64 Linux guests. The legacy backend ran ARM64 code under emulation; its external MongoDB is excluded.</p>
               <div class="bar-row"><span>Docketeer 20.0.0</span><strong>767.44 MB</strong><div class="bar-track" aria-hidden="true"><span style="--bar:95.93%"></span></div></div>
               <div class="bar-row candidate-bar"><span>Docketeer 21.0.0</span><strong>27.66 MB</strong><div class="bar-track" aria-hidden="true"><span style="--bar:3.4575%"></span></div></div>
             </div>
@@ -222,7 +228,7 @@
       <dl class="outcomes">
         <div><dt>Production dependency declarations</dt><dd>33 → 4</dd><dd class="outcome-scope">88% fewer</dd></div>
         <div><dt>Production npm lockfile entries</dt><dd>295 → 8</dd><dd class="outcome-scope">97% fewer</dd></div>
-        <div><dt>Security findings in the application image</dt><dd>617 → 49</dd><dd class="outcome-scope">92% fewer</dd></div>
+        <div><dt>Vulnerability matches in the application image</dt><dd>617 → 49</dd><dd class="outcome-scope">92% fewer</dd></div>
       </dl>
     </section>
 
@@ -273,7 +279,7 @@
     <section class="case-wrap case-section release" id="verification">
       <p class="kicker">Verification</p>
       <h2>Checked across pages, screens, and themes</h2>
-      <p class="section-intro">Docketeer passed 400 tests across 38 suites and both TypeScript checks. All 36 Lighthouse accessibility checks scored 100/100.</p>
+      <p class="section-intro">Saved verification results for the candidate record 400 passing tests across 38 suites and both TypeScript checks. The packaged UI scored 100/100 in 36 standalone Lighthouse accessibility snapshots across nine routes, two screen widths and two themes. These automated checks do not establish full accessibility compliance.</p>
       <div class="release-links">
         <a href="../#contact">Get in touch →</a>
         <a href="docketeer-website.html">Next project · Docketeer Website Refactor →</a>

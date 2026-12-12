@@ -11,8 +11,9 @@
 
 - [BarterAid](https://andywhite.cv/projects/barteraid.html): Product case study for a live cross-asset market data and analysis platform.
 - [Interactive Retail Dashboard](https://andywhite.cv/projects/retail-dashboard.html): Inventory management, sales forecasting, and purchasing insights.
+- [Docketeer Modernization](https://andywhite.cv/projects/docketeer-modernization.html): Application modernization from Docketeer 20 to 21: seven permanent containers reduced to one, an 87% smaller AMD64 download and 51 to 17 distinct direct npm packages (67% fewer). A paired AMD64 image scan found 92% fewer vulnerability matches.
 - [Docketeer 18](https://andywhite.cv/projects/docketeer.html): Open-source case study on container vulnerability investigation and scan history.
-- [Docketeer Website Refactor](https://andywhite.cv/projects/docketeer-website.html): Static HTML modernization with 68% fewer direct dependencies, 98.4% less initial JavaScript, saved PageSpeed comparisons and clearly labeled local Lighthouse results.
+- [Docketeer Website Refactor](https://andywhite.cv/projects/docketeer-website.html): Public website modernization with 31 to 10 direct dependencies (68% fewer) and 98.4% less initial JavaScript. Local Lighthouse performance medians were 100 on mobile and desktop; the separate saved live-site lab results were 99 and 100.
 - [Comfy Cafe](https://andywhite.cv/projects/comfy-cafe.html): Restaurant website built with modular JavaScript and custom CSS.
 - [NYC 311 Analytics](https://andywhite.cv/projects/tableau.html): Dimensional data warehouse and interactive Tableau dashboard for public service requests.
 
