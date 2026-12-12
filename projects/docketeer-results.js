@@ -14,9 +14,10 @@ const metrics = [...panels[0].querySelectorAll('.metric-chart')].map(chart => ({
   title: chart.querySelector('h3').textContent,
   rows: [...chart.querySelectorAll('.metric-device')].map(device => {
     const label = device.querySelector('h4').firstChild.textContent.trim();
-    const [before, after] = [...device.querySelectorAll('.metric-value')].map(value => value.textContent);
-    const initial = parseFloat(before.replaceAll(',', ''));
-    const final = parseFloat(after.replaceAll(',', ''));
+    const values = [...device.querySelectorAll('.metric-value')];
+    const [before, after] = values.map(value => value.textContent);
+    const [initial, final] = values.map(value =>
+      Number(value.dataset.bytes ?? parseFloat(value.textContent.replaceAll(',', ''))));
     return { label, before, after, change: (final - initial) / initial * 100 };
   }),
 }));

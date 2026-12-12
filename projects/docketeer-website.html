@@ -56,7 +56,7 @@
     <section class="story-section" id="problem">
       <div class="story-heading"><p class="kicker">The problem</p><h2>Outdated dependencies.<br> A heavy first load.<br> A shifting page.</h2></div>
       <div class="story-copy">
-        <p>The site had fallen behind on dependencies, and its legacy build and test setup had failing checks. Large videos downloaded before visitors needed them, pushing the initial mobile payload above 16,000 KiB. Page elements shifted while loading, mobile navigation was broken, and keyboard focus was unreliable. Before the release, the live site scored 75 on mobile and 49 on desktop out of 100 for performance in PageSpeed Insights.</p>
+        <p>The site had fallen behind on dependencies, and its legacy build and test setup had failing checks. Large videos downloaded before visitors needed them, pushing the initial mobile payload above 16 MB. Page elements shifted while loading, mobile navigation was broken, and keyboard focus was unreliable. Before the release, the live site scored 75 on mobile and 49 on desktop out of 100 for performance in PageSpeed Insights.</p>
       </div>
     </section>
 
@@ -105,15 +105,15 @@
           <div class="metric-device">
             <h4>Mobile <span>98.7% smaller</span></h4>
             <dl>
-              <div class="metric-row before"><dt>Before</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 100.0000%"></span></span><span class="metric-value">16,438 KiB</span></dd></div>
-              <div class="metric-row after"><dt>After</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 1.3262%"></span></span><span class="metric-value">218 KiB</span></dd></div>
+              <div class="metric-row before"><dt>Before</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 100.0000%"></span></span><span class="metric-value" data-bytes="16832512">16.8 MB</span></dd></div>
+              <div class="metric-row after"><dt>After</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 1.3262%"></span></span><span class="metric-value" data-bytes="223232">223 kB</span></dd></div>
             </dl>
           </div>
           <div class="metric-device">
             <h4>Desktop <span>97.3% smaller</span></h4>
             <dl>
-              <div class="metric-row before"><dt>Before</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 49.4707%"></span></span><span class="metric-value">8,132 KiB</span></dd></div>
-              <div class="metric-row after"><dt>After</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 1.3201%"></span></span><span class="metric-value">217 KiB</span></dd></div>
+              <div class="metric-row before"><dt>Before</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 49.4707%"></span></span><span class="metric-value" data-bytes="8327168">8.3 MB</span></dd></div>
+              <div class="metric-row after"><dt>After</dt><dd><span class="metric-track" aria-hidden="true"><span style="--bar-width: 1.3201%"></span></span><span class="metric-value" data-bytes="222208">222 kB</span></dd></div>
             </dl>
           </div>
         </article>
@@ -186,6 +186,7 @@
         <p><a href="https://github.com/ComfyClicks/Docketeer-Website-2024/compare/22d612c...edc4c36">Compare the source commits ↗</a></p>
       </section>
       <div class="results-source">
+        <p>Payload sizes are rounded and use decimal units: 1 MB = 1,000 kB.</p>
         <p><a href="https://pagespeed.web.dev/analysis/https-docketeer-io/i0lpiykegx?form_factor=mobile">Pre-release PageSpeed Insights audit ↗</a> <a href="https://pagespeed.web.dev/analysis/https-docketeer-io/21bvr2s97g?form_factor=desktop">Post-release PageSpeed Insights audit ↗</a></p>
       </div>
     </section>
