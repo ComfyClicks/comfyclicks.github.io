@@ -95,6 +95,17 @@
 
             </div>
             <div class="table-group">
+              <h3 id="build-time-label">Application build time</h3>
+              <table aria-labelledby="build-time-label">
+                <thead><tr><th scope="col">Build</th><th scope="col">Docketeer 20</th><th scope="col">Docketeer 21</th><th scope="col">Change</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Cold</th><td>150.9 s</td><td>13.5 s</td><td>91% less time</td></tr>
+                  <tr><th scope="row">Warm</th><td>63.5 s</td><td>5.0 s</td><td>92% less time</td></tr>
+                </tbody>
+              </table>
+              <p>Median of three backend and UI builds on Linux AMD64 with 2 CPUs and 4 GiB RAM. Cold builds include a fresh dependency install with install scripts disabled; warm builds reuse installed dependencies. Each version used its own Node runtime. Docketeer 21 was measured at revision <code>52ef0e1f</code>.</p>
+            </div>
+            <div class="table-group">
               <h3 id="security-results-label">Security scan</h3>
               <table aria-labelledby="security-results-label">
                 <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
