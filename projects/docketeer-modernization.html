@@ -45,7 +45,7 @@
       <div class="case-wrap case-section">
         <p class="kicker">Measured impact</p>
         <h2>Before and after</h2>
-        <p class="section-intro">These saved measurements compare the Docketeer 20.0.0 application with the Docketeer 21 candidate at revision <code>845cf57f</code>. Image and runtime figures use the published 20.0.0 stack; source, dependency and JavaScript figures use a rebuild of its archived source. They are separate from the public website’s performance results. Sizes use decimal units and displayed values are rounded.</p>
+        <p class="section-intro">Here’s how Docketeer 21 compares with Docketeer 20.</p>
         <dl class="outcomes">
           <div><dt>Permanent containers</dt><dd>7 → 1</dd><dd class="outcome-scope">Docketeer 20.0.0 to Docketeer 21.0.0</dd></div>
           <div><dt>Disk space on a fresh Linux setup</dt><dd>3.285 → 0.329 GB</dd><dd class="outcome-scope">90% less disk space</dd></div>
@@ -190,7 +190,7 @@
             </div>
             <ul class="topology-branches">
               <li><strong>Docker Engine</strong><span>Docketeer connects directly to Docker to manage containers, images, networks, and volumes.</span></li>
-              <li class="temporary-node"><strong>Temporary scan worker</strong><span>A temporary container identifies the software inside each image and only runs during scans.</span></li>
+              <li class="temporary-node"><strong>Temporary scan worker</strong><span>A temporary container identifies the software in each image during a scan.</span></li>
               <li><strong>Google OSV</strong><span>Docketeer checks the software it finds against Google’s database of known vulnerabilities.</span></li>
             </ul>
           </div>
@@ -198,7 +198,7 @@
         <div class="architecture-decisions">
           <div>
             <h3>Consolidate local storage</h3>
-            <p>I replaced separate database services with SQLite to keep storage inside the application. I checked that data could be recovered after interrupted saves and restored from backups. Database work runs separately so the app stays responsive.</p>
+            <p>I replaced separate database services with SQLite and moved database work off the main thread. I also tested recovery after interrupted saves and restores from backups.</p>
           </div>
           <div>
             <h3>Reduce the scanner’s footprint</h3>
@@ -214,7 +214,7 @@
 
     <section class="case-wrap case-section" id="security" aria-labelledby="security-title">
       <h2 id="security-title">Dependencies and security</h2>
-      <p class="section-intro">I updated outdated packages, removed unnecessary dependencies, and modernized the codebase to reduce security risks and make future updates easier. Fewer dependencies mean less third-party code to maintain and fewer places for security problems to arise.</p>
+      <p class="section-intro">I updated packages and removed dependencies to reduce security risks and make Docketeer easier to maintain.</p>
       <dl class="outcomes">
         <div><dt>Production dependency declarations</dt><dd>33 → 4</dd><dd class="outcome-scope">88% fewer</dd></div>
         <div><dt>Production npm lockfile entries</dt><dd>295 → 8</dd><dd class="outcome-scope">97% fewer</dd></div>
@@ -228,7 +228,7 @@
           <div class="workflow-copy">
             <p class="kicker">Metrics</p>
             <h2>Which container is responsible, and what changed?</h2>
-            <p>Users can see which containers are using the most CPU or memory, then select one to see how its usage has changed over time.</p>
+            <p>See which containers use the most CPU or memory, then select one to view its history.</p>
           </div>
           <div class="metrics-start">
             <figure class="product-figure metrics-overview">
@@ -238,7 +238,7 @@
                   <img src="../assets/projects/docketeer-modernization/metrics-overview.webp" width="1440" height="517" alt="Metrics overview with labeled CPU, memory, filesystem, and container health gauges and threshold status." loading="lazy">
                 </picture>
               </div>
-              <figcaption><strong>Overview ·</strong> Readings and thresholds appear together so users can recognize resource pressure.</figcaption>
+              <figcaption><strong>Overview ·</strong> See readings and alert thresholds together.</figcaption>
             </figure>
             <figure class="product-figure">
               <div class="product-stage">
@@ -250,7 +250,7 @@
           <div class="history-iteration">
             <div class="workflow-copy">
               <h3>Make smaller changes visible</h3>
-              <p>Each container has its own chart and scale so users can see small changes.</p>
+              <p>Each container has its own chart and scale, making small changes easier to see.</p>
             </div>
             <figure class="product-figure">
               <div class="product-stage">
