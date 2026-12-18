@@ -113,3 +113,48 @@ footer a:hover,footer a:focus-visible { color:var(--accent); }
 }
 
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition-duration:.01ms!important; } }
+
+.daylight-section { color:var(--white); background:var(--dark); }
+.daylight-section h2 { text-wrap:balance; }
+.daylight-section .kicker { color:#e58b99; }
+.daylight-section .section-title>p:last-child { color:#e4d8ce; }
+.daylight-picker {
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(8px,2vw,24px);
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:0;
+}
+.daylight-picker legend,.daylight-picker input {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+.daylight-picker label {
+  display:flex;
+  gap:14px;
+  align-items:center;
+  padding:12px 0 18px;
+  border-bottom:2px solid #ffffff40;
+  cursor:pointer;
+  font:600 clamp(16px,2vw,24px) "Space Grotesk",sans-serif;
+}
+.daylight-picker small { display:block; margin-top:5px; color:#e4d8ce; font:500 13px "DM Mono",monospace; }
+.daylight-picker label:hover { border-color:var(--white); }
+.daylight-picker input:checked + label { color:#ffb6c0; border-color:currentColor; }
+.daylight-picker input:focus-visible + label { outline:2px solid var(--white); outline-offset:3px; }
+.daylight-preview { grid-column:1/-1; aspect-ratio:1440/680; overflow:hidden; border-radius:6px; }
+.daylight-preview img { display:none; width:100%; height:auto; }
+#morning:checked ~ .daylight-preview .morning,
+#afternoon:checked ~ .daylight-preview .afternoon,
+#twilight:checked ~ .daylight-preview .twilight { display:block; }
+@media (max-width:720px) {
+  .daylight-picker label { flex-direction:column; gap:8px; text-align:center; font-size:clamp(13px,3.8vw,17px); }
+  .daylight-picker small { font-size:clamp(10px,2.6vw,12px); }
+  .daylight-picker label img { width:46px; height:46px; }
+}

@@ -10,26 +10,26 @@
   <link rel="canonical" href="https://andywhite.cv/projects/comfy-cafe.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Comfy Cafe | Front-End Case Study by Andy White">
-  <meta property="og:description" content="A responsive cafe experience with client-side navigation, an interactive menu, and a complete visual suite.">
+  <meta property="og:description" content="A Paris café website with an interactive menu and three riverside scenes that change with the visitor’s local time.">
   <meta property="og:url" content="https://andywhite.cv/projects/comfy-cafe.html">
   <meta property="og:site_name" content="Andy White">
-  <meta property="og:image" content="https://andywhite.cv/assets/projects/comfy-cafe/home.webp">
+  <meta property="og:image" content="https://andywhite.cv/assets/projects/comfy-cafe/twilight.webp">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1000">
-  <meta property="og:image:alt" content="Comfy Cafe homepage with a flower-lined Paris cafe and welcoming hero message">
+  <meta property="og:image:alt" content="Comfy Cafe at twilight overlooking the Seine">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&amp;family=Inter:wght@400;600;700;800&amp;family=Libre+Caslon+Display&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="comfy-cafe.css?v=2">
+  <link rel="stylesheet" href="comfy-cafe.css?v=3">
   <link rel="stylesheet" href="short-rules.css?v=20261121">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="case-header">
     <a class="wordmark" href="../">Andy White<span>.</span></a>
-    <nav aria-label="Case study navigation"><a href="#experience">Experience</a><a href="#engineering">Engineering</a><a href="#performance">Performance</a></nav>
+    <nav aria-label="Case study navigation"><a href="#experience">Experience</a><a href="#daylight">Time of day</a><a href="#engineering">Engineering</a><a href="#performance">Performance</a></nav>
     <a class="back-link" href="../#projects">Back to portfolio</a>
   </header>
 
@@ -38,15 +38,15 @@
       <div class="hero-copy">
         <p class="kicker">Front-end case study</p>
         <h1>Comfy Cafe</h1>
-        <p class="tagline">A warm, responsive cafe experience built with modular JavaScript</p>
-        <p class="lede">A single-page restaurant website that combines client-side navigation, an image-rich menu, keyboard-supported item browsing, and a responsive contact experience inside one cohesive cafe brand.</p>
+        <p class="tagline">A Paris café that follows your local clock.</p>
+        <p class="lede">I built Comfy Cafe with vanilla JavaScript. Visitors can browse pastries and drinks, check ingredients, and move between dishes with the arrow keys without losing their place on the menu.</p>
         <div class="hero-actions">
-          <a class="button button-solid" href="https://www.andywhite.cv/Comfy-Cafe/" target="_blank" rel="noopener noreferrer">Visit Comfy Cafe ↗</a>
+          <a class="button button-solid" href="https://andywhite.cv/Comfy-Cafe/" target="_blank" rel="noopener noreferrer">Visit Comfy Cafe ↗</a>
           <a class="text-link" href="https://github.com/ComfyClicks/Comfy-Cafe" target="_blank" rel="noopener noreferrer">View source ↗</a>
         </div>
       </div>
       <figure class="hero-media screen-stage screen-stage-warm">
-        <div class="screen-frame"><span class="screen-chrome" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/projects/comfy-cafe/home.webp" width="1440" height="1000" alt="Comfy Cafe homepage with a flower-lined Paris cafe, navigation, and welcome message" fetchpriority="high" decoding="async"></div>
+        <div class="screen-frame"><span class="screen-chrome" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/projects/comfy-cafe/twilight.webp" width="1440" height="1000" alt="Comfy Cafe homepage at twilight with the Eiffel Tower reflected in the Seine" fetchpriority="high" decoding="async"></div>
       </figure>
     </section>
 
@@ -61,15 +61,37 @@
       </dl>
     </section>
 
+    <section class="daylight-section" id="daylight" aria-labelledby="daylight-title">
+      <div class="section-title">
+        <p class="kicker">Time of day</p>
+        <h2 id="daylight-title">One terrace, three kinds of light.</h2>
+        <p>I kept the same view across the Seine in all three scenes. The banner, browser tab icon, and footer badge follow the visitor’s local clock. If you leave the site open until 6 pm, the lanterns come on without a refresh.</p>
+      </div>
+      <fieldset class="daylight-picker">
+        <legend>Preview the café at a different time</legend>
+        <input id="morning" type="radio" name="scene" checked>
+        <label for="morning"><img src="../assets/projects/comfy-cafe/morning-badge.png" width="56" height="56" alt="" loading="lazy"><span>Morning<small>5 am – noon</small></span></label>
+        <input id="afternoon" type="radio" name="scene">
+        <label for="afternoon"><img src="../assets/projects/comfy-cafe/afternoon-badge.png" width="56" height="56" alt="" loading="lazy"><span>Afternoon<small>Noon – 6 pm</small></span></label>
+        <input id="twilight" type="radio" name="scene">
+        <label for="twilight"><img src="../assets/projects/comfy-cafe/evening-badge.png" width="56" height="56" alt="" loading="lazy"><span>Twilight<small>6 pm – 5 am</small></span></label>
+        <div class="daylight-preview">
+          <img class="morning" src="../assets/projects/comfy-cafe/morning.webp" width="1440" height="1000" alt="Morning sunlight on the café tables beneath pink blossoms" loading="lazy">
+          <img class="afternoon" src="../assets/projects/comfy-cafe/afternoon.webp" width="1440" height="1000" alt="Golden afternoon light on the terrace and the stone bridge" loading="lazy">
+          <img class="twilight" src="../assets/projects/comfy-cafe/twilight.webp" width="1440" height="1000" alt="Café lanterns and the Eiffel Tower glowing against a twilight sky" loading="lazy">
+        </div>
+      </fieldset>
+    </section>
+
     <section class="product-section">
       <div class="section-title"><p class="kicker">Interface design</p><h2>One visual system from discovery to detail.</h2></div>
       <figure class="product-feature product-feature-wide">
-        <div class="screen-stage"><div class="screen-frame"><span class="screen-chrome" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/projects/comfy-cafe/menu.webp" width="1440" height="1000" alt="Comfy Cafe food menu displaying pastry images with prices and product details" loading="lazy" decoding="async"></div></div>
+        <div class="screen-stage"><div class="screen-frame"><span class="screen-chrome" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/projects/comfy-cafe/menu.webp?v=2" width="1440" height="1000" alt="Comfy Cafe food menu displaying pastry images with prices and product details" loading="lazy" decoding="async"></div></div>
         <figcaption><strong>Browse the menu</strong><span>Responsive cards turn a complete food and beverage catalog into a consistent, easy-to-scan experience.</span></figcaption>
       </figure>
       <div class="detail-feature">
         <div class="detail-copy"><p class="kicker">Menu interaction</p><h3>Details without losing your place.</h3><p>Each card opens into a focused product view with a larger image, pricing, ingredients, and nutrition information. Arrow controls and keyboard navigation let visitors continue browsing inside the modal.</p></div>
-        <figure class="screen-stage"><div class="screen-frame"><span class="screen-chrome" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/projects/comfy-cafe/menu-modal.webp" width="1440" height="1000" alt="Croissant menu modal showing product photography, price, description, calories, ingredients, and navigation controls" loading="lazy" decoding="async"></div></figure>
+        <figure class="screen-stage"><div class="screen-frame"><span class="screen-chrome" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/projects/comfy-cafe/menu-modal.webp?v=2" width="1440" height="1000" alt="Croissant menu modal showing product photography, price, description, calories, ingredients, and navigation controls" loading="lazy" decoding="async"></div></figure>
       </div>
     </section>
 
@@ -81,11 +103,11 @@
         <article><h3>Interaction</h3><p>Responsive navigation, item highlighting, modal browsing, and keyboard controls.</p></article>
         <article><h3>Loading strategy</h3><p>Critical home styles load first, with menu and contact CSS loaded on demand.</p></article>
       </div>
-      <figure class="engineering-media screen-stage screen-stage-dark"><div class="screen-frame"><span class="screen-chrome" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/projects/comfy-cafe/contact.webp" width="1440" height="1000" alt="Comfy Cafe contact page showing address, hours, social links, and an embedded map" loading="lazy" decoding="async"></div></figure>
+      <figure class="engineering-media screen-stage screen-stage-dark"><div class="screen-frame"><span class="screen-chrome" aria-hidden="true"><i></i><i></i><i></i></span><img src="../assets/projects/comfy-cafe/contact.webp?v=2" width="1440" height="1000" alt="Comfy Cafe contact page showing address, hours, social links, and an embedded map" loading="lazy" decoding="async"></div></figure>
     </section>
 
     <section class="performance-section" id="performance">
-      <div class="section-title"><p class="kicker">Performance-focused refresh</p><h2>Refined for a perfect desktop Lighthouse result.</h2><p>A focused optimization pass reached 100 in desktop Lighthouse testing while preserving the image-led design and interactive menu.</p></div>
+      <div class="section-title"><p class="kicker">Performance-focused refresh</p><h2>Loading only the scene you need.</h2><p>The homepage preloads the right scene for the local time and screen size. A direct visit to the menu prioritizes the first pastry photo instead. In a December 2026 Lighthouse audit, both pages scored 100 for performance on mobile and desktop.</p></div>
       <div class="performance-grid short-rule-grid">
         <article><h3>Images</h3><p>WebP assets, responsive source sets, targeted variants, lazy loading, and a preloaded hero reduce image cost.</p></article>
         <article><h3>Production build</h3><p>Webpack extracts and minifies CSS and JavaScript and generates cacheable content-hashed assets.</p></article>
@@ -102,7 +124,7 @@
       <p class="kicker">Explore the finished project</p>
       <h2>Pull up a chair at Comfy Cafe.</h2>
       <p>Browse the menu, open individual items, and explore the responsive restaurant experience.</p>
-      <a class="button button-solid" href="https://www.andywhite.cv/Comfy-Cafe/" target="_blank" rel="noopener noreferrer">Visit Comfy Cafe ↗</a>
+      <a class="button button-solid" href="https://andywhite.cv/Comfy-Cafe/" target="_blank" rel="noopener noreferrer">Visit Comfy Cafe ↗</a>
     </section>
   </main>
 
