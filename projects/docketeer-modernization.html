@@ -105,28 +105,37 @@
           <figure class="latency">
             <figcaption>
               <p class="kicker">Performance</p>
-              <h3>Speed and memory</h3>
+              <h3>Scan-history response time</h3>
               
             </figcaption>
+            <div class="latency-group">
+              <p><strong>Median</strong><span>Over 99% lower</span></p>
+              <div class="bar-row"><span>Before query optimization</span><strong>107.25 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:42.9%"></span></div></div>
+              <div class="bar-row candidate-bar"><span>Docketeer 21.0.0</span><strong>0.45 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:0.18%"></span></div></div>
+            </div>
+            <div class="latency-group">
+              <p><strong>95th percentile</strong><span>Over 99% lower</span></p>
+              <div class="bar-row"><span>Before query optimization</span><strong>129.42 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:51.768%"></span></div></div>
+              <div class="bar-row candidate-bar"><span>Docketeer 21.0.0</span><strong>0.72 ms</strong><div class="bar-track" aria-hidden="true"><span style="--bar:0.288%"></span></div></div>
+            </div>
+            <div class="latency-axis" aria-hidden="true"><span>0</span><span>125</span><span>250 ms</span></div>
             <div class="latency-group">
               <p><strong>Idle memory</strong><span>97% less</span></p>
               <div class="bar-row"><span>Docketeer 20.0.0</span><strong>780.30 MB</strong><div class="bar-track" aria-hidden="true"><span style="--bar:97.54%"></span></div></div>
               <div class="bar-row candidate-bar"><span>Docketeer 21.0.0</span><strong>27.12 MB</strong><div class="bar-track" aria-hidden="true"><span style="--bar:3.39%"></span></div></div>
             </div>
             <div class="latency-axis" aria-hidden="true"><span>0</span><span>400</span><span>800 MB</span></div>
-            <p>Docketeer 20’s backend ran under emulation; its separate MongoDB service is excluded.</p>
             <div class="latency-group">
-              <p><strong>Cold source build</strong><span>91% less time</span></p>
+              <p><strong>Cold build</strong><span>91% less time</span></p>
               <div class="bar-row"><span>Docketeer 20.0.0</span><strong>150.9 s</strong><div class="bar-track" aria-hidden="true"><span style="--bar:75.45%"></span></div></div>
               <div class="bar-row candidate-bar"><span>Docketeer 21.0.0</span><strong>13.5 s</strong><div class="bar-track" aria-hidden="true"><span style="--bar:6.75%"></span></div></div>
             </div>
             <div class="latency-group">
-              <p><strong>Warm source build</strong><span>92% less time</span></p>
+              <p><strong>Warm build</strong><span>92% less time</span></p>
               <div class="bar-row"><span>Docketeer 20.0.0</span><strong>63.5 s</strong><div class="bar-track" aria-hidden="true"><span style="--bar:31.75%"></span></div></div>
               <div class="bar-row candidate-bar"><span>Docketeer 21.0.0</span><strong>5.0 s</strong><div class="bar-track" aria-hidden="true"><span style="--bar:2.5%"></span></div></div>
             </div>
             <div class="latency-axis" aria-hidden="true"><span>0</span><span>100</span><span>200 s</span></div>
-            <p>Cold builds include dependency installation.</p>
           </figure>
         </div>
       </div>
