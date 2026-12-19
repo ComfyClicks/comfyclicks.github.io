@@ -26,7 +26,7 @@
       <div class="case-wrap hero-grid">
         <div>
           <h1><span>Docketeer</span> Modernization</h1>
-          <p class="hero-lede">I modernized Docketeer’s architecture and interface. Docketeer 21 runs in one container instead of seven, with an 87% smaller download, 91% fewer vulnerability matches, 67% fewer direct dependencies, and 80% less initial JavaScript.</p>
+          <p class="hero-lede">I modernized Docketeer’s architecture and interface. Docketeer 21 runs in one container instead of seven, with an 87% smaller download, 91% fewer vulnerability matches, 67% fewer direct dependencies, 80% less initial JavaScript, and 21% less application code.</p>
           <a class="hero-jump" href="#results">See the before and after ↓</a>
         </div>
 
@@ -48,8 +48,8 @@
         <p class="section-intro">Here’s how the proposed Docketeer 21 compares with Docketeer 20.</p>
         <dl class="outcomes">
           <div><dt>Permanent containers</dt><dd>7 → 1</dd><dd class="outcome-scope">Docketeer 20.0.0 to Docketeer 21.0.0</dd></div>
-          <div><dt>Compressed download</dt><dd>655 → 83 MB</dd><dd class="outcome-scope">87% smaller</dd></div>
-          <div><dt>Image vulnerability matches</dt><dd>643 → 57</dd><dd class="outcome-scope">91% fewer</dd></div>
+          <div><dt>Disk space on a fresh Linux setup</dt><dd>3.285 → 0.329 GB</dd><dd class="outcome-scope">90% less disk space</dd></div>
+          <div><dt>Scan-history</dt><dd>129.42 → 0.72 ms</dd><dd class="outcome-scope">Over 99% lower p95 response time</dd></div>
         </dl>
 
         <div class="measurement-grid">
@@ -60,6 +60,8 @@
                 <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">Persistent containers</th><td>7</td><td>1</td><td>6 fewer</td></tr>
+                  <tr><th scope="row">Fresh allocated Linux storage</th><td>3.285 GB</td><td>0.329 GB</td><td>90% less</td></tr>
+                  <tr><th scope="row">Fresh persistent volume allocation</th><td>48.67 MB</td><td>102 kB</td><td>Over 99% less</td></tr>
                   <tr><th scope="row">Mandatory local vulnerability database</th><td>1.123 GB</td><td>0 B</td><td>100% less</td></tr>
                 </tbody>
               </table>
@@ -87,6 +89,7 @@
                   <tr><th scope="row">Distinct direct npm package names, including dev tools</th><td>51</td><td>17</td><td>67% fewer</td></tr>
                   <tr><th scope="row">Production npm dependency declarations</th><td>33</td><td>4</td><td>88% fewer</td></tr>
                   <tr><th scope="row">Production npm lockfile entries</th><td>295</td><td>8</td><td>97% fewer</td></tr>
+                  <tr><th scope="row">Backend production npm install</th><td>24.84 MB</td><td>0 B</td><td>100% smaller</td></tr>
                 </tbody>
               </table>
 
@@ -99,6 +102,27 @@
                   <tr><th scope="row">Vulnerability matches in the application image</th><td>643</td><td>57</td><td>91% fewer</td></tr>
                 </tbody>
               </table>
+            </div>
+            <div class="table-group">
+              <h3 id="code-label">Code size</h3>
+              <table aria-labelledby="code-label">
+                <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Application source lines</th><td>12,918</td><td>10,190</td><td>21% less</td></tr>
+                </tbody>
+              </table>
+
+            </div>
+            <div class="table-group">
+              <h3 id="test-growth-label">Testing improvements</h3>
+              <table aria-labelledby="test-growth-label">
+                <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Test results</th><td>Legacy audit: 22 passed, 5 failed, 2 skipped, and 2 suites couldn’t run.</td><td>418 passed across 38 suites</td></tr>
+                  <tr><th scope="row">Lines of tests, fixtures, and test configuration</th><td>1,806</td><td>6,552 (263% more)</td></tr>
+                </tbody>
+              </table>
+
             </div>
           </div>
 
@@ -245,7 +269,7 @@
     <section class="case-wrap case-section release" id="verification">
       <p class="kicker">Verification</p>
       <h2>Checked across pages, screens, and themes</h2>
-      <p class="section-intro">Docketeer passes 418 automated tests. In Lighthouse testing, 36 page layouts scored 100 for accessibility.</p>
+      <p class="section-intro">Docketeer passes 418 automated tests and both TypeScript checks. In Lighthouse testing, 36 page layouts scored 100 for accessibility.</p>
       <div class="release-links">
         <a href="../#contact">Get in touch →</a>
         <a href="docketeer-website.html">Next project · Docketeer Website Refactor →</a>
